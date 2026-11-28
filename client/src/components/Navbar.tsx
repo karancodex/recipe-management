@@ -17,10 +17,7 @@ function Navbar() {
           </span>
           <div className="flex flex-col leading-tight">
             <span className="font-serif-display text-xl font-bold tracking-tight">
-              Savora
-            </span>
-            <span className="text-[11px] uppercase tracking-widest text-stone-500 hidden sm:block">
-              Kitchen Journal
+              Recipe Management
             </span>
           </div>
         </Link>
@@ -28,11 +25,10 @@ function Navbar() {
         <nav className="flex items-center gap-3 sm:gap-5">
           <Link
             to="/"
-            className={`text-sm font-medium transition-colors hidden sm:inline-block ${
-              location.pathname === '/'
+            className={`text-sm font-medium transition-colors hidden sm:inline-block ${location.pathname === '/'
                 ? 'text-orange-700'
                 : 'text-stone-600 hover:text-stone-900'
-            }`}
+              }`}
           >
             All Recipes
           </Link>

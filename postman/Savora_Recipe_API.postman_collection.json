@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "a7b6c5d4-1234-4abc-9def-0123456789ab",
-    "name": "Savora Recipe Management API",
+    "name": "Recipe Management API",
     "description": "Complete Postman collection for the MERN Recipe Management Application. For POST and PUT requests, use form-data and attach a JPG/PNG/WEBP file under the 'image' field.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -25,8 +25,12 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/recipes",
-          "host": ["{{baseUrl}}"],
-          "path": ["recipes"]
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recipes"
+          ]
         }
       }
     },
@@ -37,8 +41,12 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/recipes?search=ledikeni",
-          "host": ["{{baseUrl}}"],
-          "path": ["recipes"],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recipes"
+          ],
           "query": [
             {
               "key": "search",
@@ -55,8 +63,12 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/recipes?category=Dessert",
-          "host": ["{{baseUrl}}"],
-          "path": ["recipes"],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recipes"
+          ],
           "query": [
             {
               "key": "category",
@@ -73,8 +85,12 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/recipes?cuisine=Indian",
-          "host": ["{{baseUrl}}"],
-          "path": ["recipes"],
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recipes"
+          ],
           "query": [
             {
               "key": "cuisine",
@@ -91,8 +107,13 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/recipes/{{recipeId}}",
-          "host": ["{{baseUrl}}"],
-          "path": ["recipes", "{{recipeId}}"]
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recipes",
+            "{{recipeId}}"
+          ]
         }
       }
     },
@@ -159,8 +180,12 @@
         },
         "url": {
           "raw": "{{baseUrl}}/recipes",
-          "host": ["{{baseUrl}}"],
-          "path": ["recipes"]
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recipes"
+          ]
         }
       }
     },
@@ -227,8 +252,13 @@
         },
         "url": {
           "raw": "{{baseUrl}}/recipes/{{recipeId}}",
-          "host": ["{{baseUrl}}"],
-          "path": ["recipes", "{{recipeId}}"]
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recipes",
+            "{{recipeId}}"
+          ]
         }
       }
     },
@@ -239,11 +269,15 @@
         "header": [],
         "url": {
           "raw": "{{baseUrl}}/recipes/{{recipeId}}",
-          "host": ["{{baseUrl}}"],
-          "path": ["recipes", "{{recipeId}}"]
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recipes",
+            "{{recipeId}}"
+          ]
         }
       }
     }
   ]
 }
-

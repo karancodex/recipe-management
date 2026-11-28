@@ -1,4 +1,4 @@
-# Savora — MERN Recipe Management Application
+# Recipe Management Application
 
 A full-stack Recipe Management Application built with **MongoDB, Express.js, React, and Node.js (MERN)**. Designed with a clean, editorial food-discovery interface, real-time backend search and filtering, dynamic ingredient and instruction builders, and Cloudinary image uploads.
 
@@ -106,30 +106,9 @@ Base URL: `http://localhost:5000/api`
 | `PUT` | `/recipes/:id` | Update recipe (`multipart/form-data`, `image` optional) |
 | `DELETE` | `/recipes/:id` | Delete recipe and its Cloudinary image |
 
-### Response Format
-
-Success:
-```json
-{
-  "success": true,
-  "message": "Recipe fetched successfully",
-  "data": {}
-}
-```
-
-Error:
-```json
-{
-  "success": false,
-  "message": "Recipe not found."
-}
-```
-
----
-
 ## Testing APIs with Postman
 
-Import `postman/Savora_Recipe_API.postman_collection.json` into Postman.
+Import `postman/Recipe_API.postman_collection.json` into Postman.
 - Set the `baseUrl` collection variable (defaults to `http://localhost:5000/api`).
 - For **Create Recipe** and **Update Recipe**, select `Body -> form-data`, attach a JPG/PNG/WEBP file to the `image` key (type `File`), and send `ingredients` and `instructions` as JSON strings.
 
