@@ -1,0 +1,249 @@
+{
+  "info": {
+    "_postman_id": "a7b6c5d4-1234-4abc-9def-0123456789ab",
+    "name": "Savora Recipe Management API",
+    "description": "Complete Postman collection for the MERN Recipe Management Application. For POST and PUT requests, use form-data and attach a JPG/PNG/WEBP file under the 'image' field.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "recipeId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get All Recipes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recipes",
+          "host": ["{{baseUrl}}"],
+          "path": ["recipes"]
+        }
+      }
+    },
+    {
+      "name": "Search Recipes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recipes?search=ledikeni",
+          "host": ["{{baseUrl}}"],
+          "path": ["recipes"],
+          "query": [
+            {
+              "key": "search",
+              "value": "ledikeni"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter Recipes by Category",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recipes?category=Dessert",
+          "host": ["{{baseUrl}}"],
+          "path": ["recipes"],
+          "query": [
+            {
+              "key": "category",
+              "value": "Dessert"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Filter Recipes by Cuisine",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recipes?cuisine=Indian",
+          "host": ["{{baseUrl}}"],
+          "path": ["recipes"],
+          "query": [
+            {
+              "key": "cuisine",
+              "value": "Indian"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Recipe By ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recipes/{{recipeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["recipes", "{{recipeId}}"]
+        }
+      }
+    },
+    {
+      "name": "Create Recipe (form-data with image)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "Classic Bengali Ledikeni",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Traditional Bengali chhena sweet soaked in fragrant cardamom-rose sugar syrup.",
+              "type": "text"
+            },
+            {
+              "key": "cuisine",
+              "value": "Indian",
+              "type": "text"
+            },
+            {
+              "key": "category",
+              "value": "Dessert",
+              "type": "text"
+            },
+            {
+              "key": "preparationTime",
+              "value": "25",
+              "type": "text"
+            },
+            {
+              "key": "cookingTime",
+              "value": "30",
+              "type": "text"
+            },
+            {
+              "key": "servings",
+              "value": "6",
+              "type": "text"
+            },
+            {
+              "key": "ingredients",
+              "value": "[{\"name\":\"Fresh Chhena\",\"quantity\":\"250\",\"unit\":\"g\"},{\"name\":\"Sugar\",\"quantity\":\"1.5\",\"unit\":\"cups\"}]",
+              "type": "text"
+            },
+            {
+              "key": "instructions",
+              "value": "[{\"step\":1,\"description\":\"Prepare warm cardamom-rose sugar syrup.\"},{\"step\":2,\"description\":\"Knead chhena until smooth, shape ovals, fry golden, and soak.\"}]",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": [],
+              "description": "Attach a JPG, JPEG, PNG, or WEBP image file (max 5MB)"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/recipes",
+          "host": ["{{baseUrl}}"],
+          "path": ["recipes"]
+        }
+      }
+    },
+    {
+      "name": "Update Recipe (form-data, image optional)",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "Classic Bengali Ledikeni (Updated)",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Traditional Bengali chhena and khoya sweet soaked in fragrant cardamom-rose syrup.",
+              "type": "text"
+            },
+            {
+              "key": "cuisine",
+              "value": "Indian",
+              "type": "text"
+            },
+            {
+              "key": "category",
+              "value": "Dessert",
+              "type": "text"
+            },
+            {
+              "key": "preparationTime",
+              "value": "20",
+              "type": "text"
+            },
+            {
+              "key": "cookingTime",
+              "value": "30",
+              "type": "text"
+            },
+            {
+              "key": "servings",
+              "value": "8",
+              "type": "text"
+            },
+            {
+              "key": "ingredients",
+              "value": "[{\"name\":\"Fresh Chhena\",\"quantity\":\"250\",\"unit\":\"g\"},{\"name\":\"Khoya\",\"quantity\":\"100\",\"unit\":\"g\"}]",
+              "type": "text"
+            },
+            {
+              "key": "instructions",
+              "value": "[{\"step\":1,\"description\":\"Prepare warm cardamom-rose sugar syrup.\"},{\"step\":2,\"description\":\"Knead chhena and khoya, fry slowly, and soak in syrup.\"}]",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": [],
+              "description": "Optional: attach a new image to replace the existing one"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/recipes/{{recipeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["recipes", "{{recipeId}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete Recipe",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recipes/{{recipeId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["recipes", "{{recipeId}}"]
+        }
+      }
+    }
+  ]
+}
+
