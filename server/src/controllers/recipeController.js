@@ -24,12 +24,25 @@ export const getRecipes = async (req, res, next) => {
       filter.cuisine = new RegExp(`^${escapeRegex(cuisine.trim())}$`, 'i');
     }
 
-    const recipes = await Recipe.find(filter).sort({ createdAt: -1 });
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+    const limit = Math.min(50, Math.max(1, parseInt(req.query.limit, 10) || 6));
+    const skip = (page - 1) * limit;
+
+    const [recipes, total] = await Promise.all([
+      Recipe.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit),
+      Recipe.countDocuments(filter),
+    ]);
 
     res.status(200).json({
       success: true,
       message: 'Recipes fetched successfully',
       data: recipes,
+      pagination: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+      },
     });
   } catch (error) {
     next(error);

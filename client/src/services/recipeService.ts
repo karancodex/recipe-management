@@ -1,16 +1,34 @@
 import api from './api';
-import type { ApiResponse, Recipe, RecipeFilters } from '../types/recipe';
+import type {
+  ApiResponse,
+  PaginatedRecipesResult,
+  Recipe,
+  RecipeFilters,
+} from '../types/recipe';
 
-export const getRecipes = async (params: RecipeFilters = {}): Promise<Recipe[]> => {
+export const getRecipes = async (
+  params: RecipeFilters = {}
+): Promise<PaginatedRecipesResult> => {
   const cleanParams: RecipeFilters = {};
   if (params.search?.trim()) cleanParams.search = params.search.trim();
   if (params.category && params.category !== 'All') cleanParams.category = params.category;
   if (params.cuisine && params.cuisine !== 'All') cleanParams.cuisine = params.cuisine;
+  if (params.page) cleanParams.page = params.page;
+  if (params.limit) cleanParams.limit = params.limit;
 
   const { data } = await api.get<ApiResponse<Recipe[]>>('/recipes', {
     params: cleanParams,
   });
-  return data.data;
+
+  return {
+    recipes: data.data,
+    pagination: data.pagination ?? {
+      total: data.data.length,
+      page: params.page ?? 1,
+      limit: params.limit ?? 6,
+      totalPages: 1,
+    },
+  };
 };
 
 export const getRecipeById = async (id: string): Promise<Recipe> => {

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
-import { RotateCcw } from 'lucide-react';
+import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { deleteRecipe, getRecipes } from '../services/recipeService';
 import { useDebounce } from '../hooks/useDebounce';
-import type { Recipe } from '../types/recipe';
+import type { Pagination, Recipe } from '../types/recipe';
 import SearchBar from '../components/SearchBar';
 import CategoryFilter from '../components/CategoryFilter';
 import CuisineFilter from '../components/CuisineFilter';
@@ -13,8 +13,17 @@ import EmptyState from '../components/EmptyState';
 import ErrorState from '../components/ErrorState';
 import ConfirmDeleteModal from '../components/ConfirmDeleteModal';
 
+const RECIPES_PER_PAGE = 6;
+
 function HomePage() {
   const [recipes, setRecipes] = useState<Recipe[]>([]);
+  const [pagination, setPagination] = useState<Pagination>({
+    total: 0,
+    page: 1,
+    limit: RECIPES_PER_PAGE,
+    totalPages: 1,
+  });
+  const [page, setPage] = useState<number>(1);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>('');
 
@@ -32,22 +41,29 @@ function HomePage() {
     selectedCategory !== 'All' ||
     selectedCuisine !== 'All';
 
+  useEffect(() => {
+    setPage(1);
+  }, [debouncedSearch, selectedCategory, selectedCuisine]);
+
   const fetchRecipes = useCallback(async () => {
     setLoading(true);
     setError('');
     try {
-      const data = await getRecipes({
+      const result = await getRecipes({
         search: debouncedSearch,
         category: selectedCategory,
         cuisine: selectedCuisine,
+        page,
+        limit: RECIPES_PER_PAGE,
       });
-      setRecipes(data);
+      setRecipes(result.recipes);
+      setPagination(result.pagination);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load recipes');
     } finally {
       setLoading(false);
     }
-  }, [debouncedSearch, selectedCategory, selectedCuisine]);
+  }, [debouncedSearch, selectedCategory, selectedCuisine, page]);
 
   useEffect(() => {
     fetchRecipes();
@@ -57,6 +73,7 @@ function HomePage() {
     setSearchTerm('');
     setSelectedCategory('All');
     setSelectedCuisine('All');
+    setPage(1);
   };
 
   const handleConfirmDelete = async () => {
@@ -64,9 +81,13 @@ function HomePage() {
     setIsDeleting(true);
     try {
       await deleteRecipe(recipeToDelete._id);
-      setRecipes((prev) => prev.filter((item) => item._id !== recipeToDelete._id));
       toast.success(`"${recipeToDelete.title}" deleted successfully`);
       setRecipeToDelete(null);
+      if (recipes.length === 1 && page > 1) {
+        setPage((prev) => prev - 1);
+      } else {
+        fetchRecipes();
+      }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Failed to delete recipe');
     } finally {
@@ -118,7 +139,8 @@ function HomePage() {
         <div className="flex items-center justify-between mb-6">
           <p className="text-sm font-medium text-stone-600">
             Showing <span className="text-stone-900 font-semibold">{recipes.length}</span>{' '}
-            {recipes.length === 1 ? 'recipe' : 'recipes'}
+            of <span className="text-stone-900 font-semibold">{pagination.total}</span>{' '}
+            {pagination.total === 1 ? 'recipe' : 'recipes'}
           </p>
         </div>
       )}
@@ -133,7 +155,56 @@ function HomePage() {
           onClearFilters={handleClearFilters}
         />
       ) : (
-        <RecipeGrid recipes={recipes} onDeleteClick={setRecipeToDelete} />
+        <>
+          <RecipeGrid recipes={recipes} onDeleteClick={setRecipeToDelete} />
+
+          {pagination.totalPages > 1 && (
+            <nav
+              aria-label="Recipe pagination"
+              className="mt-10 flex items-center justify-center gap-2"
+            >
+              <button
+                type="button"
+                onClick={() => setPage((prev) => Math.max(1, prev - 1))}
+                disabled={page === 1}
+                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-sm font-medium text-stone-700 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <ChevronLeft className="w-4 h-4" />
+                <span>Previous</span>
+              </button>
+
+              <div className="flex items-center gap-1.5">
+                {Array.from({ length: pagination.totalPages }, (_, i) => i + 1).map(
+                  (pageNum) => (
+                    <button
+                      key={pageNum}
+                      type="button"
+                      onClick={() => setPage(pageNum)}
+                      className={`w-9 h-9 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${pageNum === page
+                          ? 'bg-stone-900 text-white shadow-xs'
+                          : 'bg-white border border-stone-200 text-stone-700 hover:bg-stone-50'
+                        }`}
+                    >
+                      {pageNum}
+                    </button>
+                  )
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setPage((prev) => Math.min(pagination.totalPages, prev + 1))
+                }
+                disabled={page === pagination.totalPages}
+                className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-sm font-medium text-stone-700 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              >
+                <span>Next</span>
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </nav>
+          )}
+        </>
       )}
 
       <ConfirmDeleteModal

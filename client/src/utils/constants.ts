@@ -21,14 +21,14 @@ export const RECIPE_CUISINES = [
   'Chinese',
   'American',
   'French',
-] as const;
+];
 
 export const ALLOWED_IMAGE_TYPES = [
   'image/jpeg',
   'image/jpg',
   'image/png',
   'image/webp',
-] as const;
+];
 
 export const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
 
